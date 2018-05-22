@@ -1,0 +1,100 @@
+@startuml
+left to right direction
+package "interface Components" #DDDDDD {
+
+  class ClassDash  
+  ClassDash --|> ClassDash18
+  ClassDash --# ClassDash22
+  ClassDash --x ClassDash24
+  ClassDash --{ ClassDash26
+  ClassDash --+ ClassDash28
+  ClassDash --^ ClassDash30
+  ClassDash --> ClassDash31
+  ClassDash --o ClassDash32
+  ClassDash --* ClassDash33
+
+ class ClassDot 
+ClassDot ..|> ClassDot18
+  ClassDot ..# ClassDot22
+  ClassDot ..x ClassDot24
+  ClassDot ..{ ClassDot26
+  ClassDot ..+ ClassDot28
+  ClassDot ..^ ClassDot30
+  ClassDot ..> ClassDot31
+  ClassDot ..o ClassDot32
+  ClassDot ..* ClassDot33
+  Class19 *--> Class20
+  }
+
+package "interface Components2" #DDDDDD {
+
+  class XClassDash  
+  XClassDash -up-|> XClassDash18
+  XClassDash --# XClassDash22
+  XClassDash --x XClassDash24
+  XClassDash --{ XClassDash26
+  XClassDash --+ XClassDash28
+  XClassDash --^ XClassDash30
+  XClassDash --> XClassDash31
+  XClassDash --o XClassDash32
+  XClassDash --* XClassDash33
+
+ class XClassDot 
+XClassDot ..|> XClassDot18
+  XClassDot ..# XClassDot22
+  XClassDot ..x XClassDot24
+  XClassDot ..{ XClassDot26
+  XClassDot ..+ XClassDot28
+  XClassDot ..^ XClassDot30
+  XClassDot ..> XClassDot31
+  XClassDot ..o XClassDot32
+  XClassDot ..* XClassDot33
+  XClass19 *--> XClass20
+  }
+@enduml
+@startuml
+left to right direction
+package "interface Components" #DDDDDD {
+class Dummy {
+ -field1
+ #field2
+ ~method1()
+ +method2()
+}
+
+  class ClassDash  
+  ClassDash1 --|> ClassDash18
+  ClassDash6 --^ ClassDash30
+  ClassDash2 --# ClassDash22
+  ClassDash3 --x ClassDash24
+  ClassDash4--{ ClassDash26
+  ClassDash5 --+ ClassDash28
+  
+  ClassDash7 --> ClassDash31
+  ClassDash8 --o ClassDash32
+  ClassDash9 --* ClassDash33
+
+  }
+
+@enduml
+
+
+colors SkyBlue
+@enduml
+@startuml
+artifact artifact
+actor actor
+folder folder
+node node
+frame frame
+cloud cloud
+database database
+storage storage
+agent agent
+usecase usecase
+component component
+boundary boundary
+control control
+entity entity
+interface interface
+@enduml

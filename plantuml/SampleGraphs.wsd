@@ -1,0 +1,391 @@
+
+@startuml
+
+package "Toolbar Components" #DDDDDD {
+  Object <|-- ArrayList
+}
+
+package net.sourceforge.plantuml {
+  Object <|-- Demo1
+  Demo1 *- Demo2
+  GlassEmpty -> GlassFull
+  GlassFull : Water
+  GlassFull : Exist - Does exist
+  FieldElement_T_     <..      DerivativeStructure
+  DerivativeStructure o--> "1" DSCompiler : delegates computation
+  UnivariateFunction  <|..     UnivariateDifferentiable
+  UnivariateDifferentiable <-- UnivariateDifferentiator : creates
+  UnivariateDifferentiable --> DerivativeStructure : uses
+}
+
+package differentiation #DDDBD8 {
+
+  class DerivativeStructure {
+    -DerivativeStructure(DSCompiler compiler)
+    +DerivativeStructure(int parameters, int order, double value)
+    +DerivativeStructure(int parameters, int order, int index, double value)
+    +int getFreeParameters()
+    +int getOrder()
+    +double getValue()
+    +double getPartialDerivative(int[] orders)
+    +double taylor(double[] delta)
+    +int getExponent()
+    +DerivativeStructure compose(double[] f)
+    +DerivativeStructure cos()
+    +DerivativeStructure sin()
+    +DerivativeStructure exp()
+    +DerivativeStructure sqrt()
+  }
+  note bottom
+  lots of mathematical methods
+  and constructors ommitted for clarity
+  end note
+
+  class DSCompiler {
+    {static} +DSCompiler getCompiler(int parameters, int order)
+    +int getPartialDerivativeIndex(int[] orders)
+    +int[] getPartialDerivativeOrders(int index)
+    +int getFreeParameters()
+    +int getOrder()
+    +int getSize()
+    +void checkCompatibility(DSCompiler compiler)
+    +void compose(double[] operand, int operandOffset, double[] f, double[] result, int resultOffset)
+    +double taylor(double[] ds, int dsOffset, double[] delta)
+    +void add(double[] lhs, int lhsOffset, double[] rhs, int rhsOffset, double[] result, int resultOffset)
+    +void exp(double[] operand, int operandOffset, double[] result, int resultOffset)
+  }
+  note bottom
+  one compiler is built for each pair
+  (number of parameters, derivation order)
+  they are cached for efficiency
+  end note
+
+  interface UnivariateDifferentiable {
+    DerivativeStructure value(DerivativeStructure t)
+  }
+
+  interface UnivariateDifferentiator {
+    UnivariateDifferentiable differentiate(UnivariateFunction function)
+  }
+
+  FieldElement_T_     <..      DerivativeStructure
+  DerivativeStructure o--> "1" DSCompiler : delegates computation
+  UnivariateFunction  <|..     UnivariateDifferentiable
+  UnivariateDifferentiable <-- UnivariateDifferentiator : creates
+  UnivariateDifferentiable --> DerivativeStructure : uses
+
+}
+@enduml
+
+@startuml
+
+title Types - Class Diagram
+
+
+skinparam componentStyle uml2
+
+abstract class AbstractList {
+
+}
+
+class Test << general >> {
+}
+
+class System << (S,#FF7700) Singleton >>
+class Date << (D,orchid) >>
+
+class Foo1<Generics tag> {
+  You can use
+  several lines
+  ..
+  as you want
+  and group
+  ==
+  things together.
+  __
+  You can have as many groups
+  as you want
+  --
+  End of class
+}
+
+class User {
+  .. Simple Getter ..
+  + getName() : String
+  + getAddress() : Address
+  .. Some setter ..
+  + setName() : String
+  __ private data __
+  -int age
+  -- crypted --
+  -String password
+
+}
+
+enum TimeUnit {
+  DAYS
+  HOURS
+  MINUTES
+}
+
+interface List {
+
+}
+
+annotation SuppressWarnings
+
+class Object << general >>
+Object <|--- ArrayList
+
+@enduml
+
+@startuml
+
+title Types - Class Diagram
+
+
+skinparam componentStyle uml2
+package "Class Components" #DDDDDD {
+  class Object << general >>
+  Object <|--- ArrayList
+  enum EnumListSample {
+    DAYS
+    HOURS
+    MINUTES
+  }
+  EnumListSample <|-- ArrayList
+  Object <|-- ArrayList
+
+  abstract class AbstractList {
+    .. DOTDOT ..
+    + plusSign() : String
+    __ private data __
+    - minusSign age
+  }
+
+  enum EnumListSample {
+    DAYS
+    HOURS
+    MINUTES
+  }
+  class Test << general >> {
+  }
+  object firstObject
+  object "My Second Object" as o2
+  user --> o2
+  o2 -> firstObject
+
+}
+class System << (S,#FF7700) Singleton >>
+
+
+package "Class Adv Components" #DDDDDD {
+  class Foo1<Generics tag> {
+    You can use
+    several lines
+    ..
+    as you want
+    and group
+    ==
+    things together.
+    __
+    You can have as many groups
+    as you want
+    --
+    End of class
+  }
+
+  class User {
+    .. Simple Getter ..
+    + getName() : String
+    + getAddress() : Address
+    .. Some setter ..
+    + setName() : String
+    __ private data __
+    -int age
+    -- crypted --
+    -String password
+  }
+  user --> Interface1
+  user -> Interface2
+  class GuiBoxCtrl << (G,#00ff00) >> {
+    .. DOTDOT ..
+    + plusSign() : String
+    __ private data __
+    - minusSign age
+  }
+}
+package "interface Components" #DDDDDD {
+
+  interface List {
+
+  }
+  List -left-> left
+  List -right-> right
+  List -up-> up
+  List -down-> down
+}
+package "Special Components" #DDDDDD {
+
+  annotation SuppressWarnings
+}
+
+
+IWLayerInfoEvent +requestedid  
+int +requestedEvent : String +json : 
+Object +mouseCoordinate : 
+IWCoordinate +records : int +toString() : String IWRequestLayerEvent +eventName : String +toString() : String IWRequestLayer -layer : IWLayer -maxHits : Integer = 5 -events : Object +setMaximumHits( maxHits : Integer ) : void +getMaximumHits() : Integer +registerEvent( eventname : String ) : Boolean +getEvents() : Object +getLayer() : IWLayer +triggerOnRegisterEvent( event : IWRequestLayerEvent ) : void +triggerOnUnregisterEvent( event : IWRequestLayerEvent ) : void +triggerDataReceived( event : IWLayerInfoEvent ) : void <> <> IWLayerInfoManager -captureSize -eventListeners -maxHits : Integer = 100 -requestedIdCounter : int -requestLayers -addEvent( eventName : String ) : void -callbackSendServerRequest( xmlHttp, eventName : String, mouseCoordinate ) : void -removeEvent( eventName : String ) : void -sendServerRequest( event : IWMouseEvent, eventName : String ) : void +addRequestLayer( requestLayer : IWRequestLayer ) : boolean +getCaptureSize() +getMaximumHits() : integer +removeRequestLayer( requestLayer : IWRequestLayer) : boolean +setCaptureSize( captureSize ) : void +setMaximumHits( maxHits : integer ) : void +toString() : String +triggerDataReceived( event : IWLayerInfoEvent ) : void request 1 IWLayer -map : IWMap -layerName : String -idfLayerName : String -shapes : Array +add( node : IWNodeElement ) : void +expand( node : IWNodeElement ) : void +collapse( node : IWNodeElement ) : void +addLayer( node : IWNodeElement ) : void +setLayerName( layerName : String ) : void +getLayerName() : String +setLayerTitle( layerTitle : String ) : void +getLayerTitle() : String +getCurrentShapeName( newZoomLevel : int ) : String +setVisibility( visibility : Boolean ) : void +setIdfLayerName( idfLayerName : String ) : void +getidfLayerName() : String +addShape( shape : IWShape ) : Boolean +removeShape( shapeName : String ) : Boolean +getShapes() : Array +isVisible() : Boolean +toString() : String +triggerOnRemove() : void -updateVisiblity( newZoomLevel : int ) : void -updateParentVisiblity( parent : IWNodeElement ) : void IWRequestLayer -parent : Object -children : Array -name : String -marked : Bolean = false -collapsed : Boolean = false +isNodeElement : Boolean = true +setParent( parent : IWNodeElement ) : void +getParent() : IWNodeElement +hasChildren() : Boolean +hasChild( child : Object ) : Boolean +getChildren() : Array +add( node : IWNodeElement ) : void +remove( node : IWNodeElement ) : void +getName() : String +chackIfExistsAsParent( node : IWNodeElement ) : Boolean +mark() : void +unmark() : void +isMarked() : void +collapse() : void +expand() : void +isCollapsed() : Boolean +triggerStateChangedEvent() : void IWShape -shapeName : String -range : IWRange +setShapeName( shapeName : String ) : void +getShapeName() : String +setRange( range : IWRange ) : IWRange +getRange() : IWRange +toString() : String IWLayerInterface -useDefaults : Boolean -isVisible() : Boolean +setUseDefaults( useDefaults : Boolean ) : void +setVisible( visible : Boolean ) : void +useDefaults() : Boolean +triggerViewChangedEvent() : void 1 1 1 1
+@enduml
+
+@startuml
+allow_mixing
+class Foo
+
+
+
+package "interface Components" #DDDDDD {
+
+  class ClassDash  
+  ClassDash --|> ClassDash18
+  ClassDash --# ClassDash22
+  ClassDash --x ClassDash24
+  ClassDash --{ ClassDash26
+  ClassDash --+ ClassDash28
+  ClassDash --^ ClassDash30
+  ClassDash --> ClassDash31
+  ClassDash --o ClassDash32
+  ClassDash --* ClassDash33
+
+ class ClassDot 
+ClassDot ..|> ClassDot18
+  ClassDot ..# ClassDot22
+  ClassDot ..x ClassDot24
+  ClassDot ..{ ClassDot26
+  ClassDot ..+ ClassDot28
+  ClassDot ..^ ClassDot30
+  ClassDot ..> ClassDot31
+  ClassDot ..o ClassDot32
+  ClassDot ..* ClassDot33
+  Class19 *--> Class20
+  }
+
+
+@enduml
+@startuml
+
+left to right direction
+start
+
+:Hello world;
+:This is on defined on
+several **lines**;
+stop
+
+@enduml
+
+@startuml
+actor actor
+agent agent
+artifact artifact
+boundary boundary
+card card
+cloud cloud
+component component
+control control
+database database
+entity entity
+file file
+folder folder
+frame frame
+interface  interface
+node node
+package package
+queue queue
+stack stack
+rectangle rectangle
+storage storage
+usecase usecase
+@enduml
+
+@startuml
+class Student {
+  Name
+}
+Student "0..*" - "1..*" Course
+(Student, Course) .. Enrollment
+
+class Enrollment {
+  drop()
+  cancel()
+}
+@enduml
+association classes
+You can define it in another direction:
+@startuml
+class Student {
+  Name
+}
+Student "0..*" -- "1..*" Course
+Student "0..*" - "1..*" Course2
+Student "0..*" - "1..*" Course4
+Student . Course6
+(Student, Course) .. Enrollment
+foo -left-> dummyLeft 
+dummyLeft -d-> dummyRight 
+dummyRight -> dummyUp 
+dummyUp -down-> dummyDown
+class Enrollment {
+  drop()
+  cancel()
+}
+@enduml
+
+@startuml
+Browser -> KnoxGateway: 1. requestWebApp
+KnoxGateway -> SSOCookieProvider: 2. checkForCookie
+SSOCookieProvider -> Browser: 3. redirectToKnoxSSO
+Browser -> KnoxSSO: 4. determineIdP
+KnoxSSO -> Browser: 5. challengeForAuthn
+Browser -> KnoxSSO: 6. authenticate
+KnoxSSO -> Browser: 7. redirectToKnoxGateway
+Browser -> KnoxGateway: 8. requestWebApp(cookie)
+KnoxGateway -> SSOCookieProvider: 9. checkForCookie
+SSOCookieProvider -> KnoxGateway: 10. continueToWebApp
+KnoxGateway -> Dispatch: 11. dispatchToWebApp
+Dispatch -> WebApp: 12. getWebAppPage(cookie, user.name|doas)
+WebApp -> KnoxGateway: 13. requestWebHDFS(cookie|bearerToken)
+KnoxGateway -> SSOCookieProvider: 14. checkForCookieOrBearerToken
+SSOCookieProvider -> KnoxGateway: 15. continueToWebHDFS
+KnoxGateway -> Dispatch: 16. dispatchToWebHDFS
+Dispatch -> WebHDFS: 17. getWebHDFS(cookie, user.name|doas)
+WebHDFS -> KnoxGateway: 18. WebHDFSResponse
+KnoxGateway -> WebApp: 19. WebHDFSResponse
+WebApp -> KnoxGateway: 20. getWebAppPageResponse
+KnoxGateway -> Browser: 21. renderPage
+@enduml
+
+@startuml
+top to bottom direction
+"Mud-H" as Source  <<Death>>
+Sink    <<Young>>
+
+Source ..> Sink : notify service address
+skinparam usecase {
+    BackgroundColor<< Source >> DarkSeaGreen
+    BorderColor<< Source >> DarkSlateGray
+
+    BackgroundColor<< Both >> YellowGreen
+    BorderColor<< Both >> YellowGreen
+
+    BackgroundColor<< Sink >> Yellow
+    BorderColor<< Sink >> Yellow
+
+}
+
+
+rectangle "Init phase" {
+    Source -> KnoxGateway <<Source>>    
+    Source --> KnoxGateway2 <<participate>>
+
+}
+@enduml
